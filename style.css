@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #f4efe8 0%, #e8dfd5 100%);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.game-container {
+    background: rgba(255, 250, 245, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 60px;
+    padding: 2.5rem;
+    box-shadow: 0 30px 45px -20px #a28e7d;
+    border: 1px solid #e5d5c6;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+.game-container:hover {
+    box-shadow: 0 35px 55px -20px #8f7a68;
+}
+
+h1 {
+    font-family: 'Playfair', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #3f352e;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #b4947a, #dbbc9f);
+    margin: 0.8rem auto 0;
+    border-radius: 4px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 80px;
+}
+
+.scoreboard p {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    color: #5b4a3e;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.8rem 1rem;
+    border-radius: 60px;
+    transition: all 0.2s;
+}
+
+.scoreboard p:first-child {
+    background: linear-gradient(135deg, #f2e5db, #e8d9cd);
+    border: 1px solid #e5d5c6;
+}
+
+.scoreboard p:last-child {
+    background: linear-gradient(135deg, #f2e5db, #e8d9cd);
+    border: 1px solid #e5d5c6;
+}
+
+.scoreboard span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #b58c73;
+    margin-left: 0.5rem;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.choices button {
+    background: #ffffff;
+    border: 2px solid #e5d5c6;
+    padding: 1rem 1.8rem;
+    border-radius: 60px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.choices button i {
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.choices button:hover {
+    transform: translateY(-5px);
+    border-color: #b58c73;
+    box-shadow: 0 15px 25px -12px #b58c73;
+    background: #fffcf7;
+}
+
+.choices button:hover i {
+    transform: scale(1.1);
+}
+
+/* Results Section */
+.results {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.results p {
+    font-size: 1rem;
+    color: #6f5240;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.results p:first-child {
+    color: #b58c73;
+    font-weight: 500;
+}
+
+.results p:last-child {
+    margin-bottom: 1rem;
+}
+
+#result {
+    font-family: 'Playfair', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    border-radius: 40px;
+    transition: all 0.3s;
+}
+
+#result:contains("You Win!") {
+    color: #4caf50;
+}
+
+/* Reset Button */
+.reset-btn {
+    width: 100%;
+    background: #b58c73;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.reset-btn:hover {
+    background: #9f765c;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px #7a5f4f;
+}
+
+.reset-btn i {
+    font-size: 1rem;
+}
+
+/* Dark Mode Support */
+body.dark-mode .game-container {
+    background: rgba(15, 20, 35, 0.85);
+    border-color: #2a3a4a;
+}
+
+body.dark-mode h1 {
+    color: #f0e2d0;
+}
+
+body.dark-mode .scoreboard p {
+    background: rgba(25, 30, 50, 0.8);
+    color: #c8bcac;
+}
+
+body.dark-mode .scoreboard span {
+    color: #d4a373;
+}
+
+body.dark-mode .results {
+    background: rgba(25, 30, 50, 0.6);
+}
+
+body.dark-mode .results p {
+    color: #c8bcac;
+}
+
+body.dark-mode .choices button {
+    background: #1e2538;
+    border-color: #2d3a4a;
+    color: #e8e2d4;
+}
+
+body.dark-mode .choices button:hover {
+    background: #2a3148;
+    border-color: #d4a373;
+}
+
+/* Animations */
+@keyframes winPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.win-animation {
+    animation: winPulse 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.results {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .game-container {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .choices button {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .scoreboard p {
+        font-size: 0.9rem;
+    }
+    
+    .scoreboard span {
+        font-size: 1.5rem;
+    }
+    
+    #result {
+        font-size: 1.2rem;
+    }
+}

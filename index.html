@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors | Premium Game</title>
+<!--links-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:opsz,wght@5..1200,400;5..1200,500;5..1200,600;5..1200,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+
+<h1><i class="fas fa-hand-peace"></i> Rock Paper Scissors <i class="fas fa-hand-rock"></i></h1>
+<!--scoresheet-->
+<div class="scoreboard">
+<p>Player: <span id="playerScore">0</span></p>
+<p>Computer: <span id="computerScore">0</span></p>
+</div>
+<!-- Choices -->
+<div class="choices">
+<button onclick="playGame('rock')"><i class="fas fa-hand-rock"></i> Rock</button>
+<button onclick="playGame('paper')">Paper</button>
+<button onclick="playGame('scissors')"><i class="fas fa-hand-peace"></i> Scissors</button>
+</div>
+<!-- Results -->
+<div class="results">
+<p id="playerChoice"><i class="fas fa-user"></i> Your choice: —</p>
+<p id="computerChoice"><i class="fas fa-robot"></i> Computer chose: —</p>
+<h2 id="result">Make your move</h2>
+</div>
+<!-- Reset Button -->
+<button class="reset-btn" onclick="resetGame()"><i class="fas fa-redo-alt"></i> Play Again</button>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
